@@ -54,9 +54,10 @@ function StaticLooks() {
       <h2 id="looks-titulo" className="mb-10 max-w-3xl text-[clamp(2rem,4.6vw,3.75rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
         Um look, várias peças.
       </h2>
-      <div className="grid gap-14">
+      {/* grid-cols-1 = minmax(0, 1fr): sem isso a coluna automática cresce até o tamanho natural das fotos (720px) e estoura a tela. */}
+      <div className="grid grid-cols-1 gap-14">
         {LOOKS.map((look) => (
-          <div key={look.id} className="grid gap-4">
+          <div key={look.id} className="grid grid-cols-1 gap-4">
             <h3 className="font-display text-2xl font-extrabold">{look.title}</h3>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
               {look.people.map((person) => (
