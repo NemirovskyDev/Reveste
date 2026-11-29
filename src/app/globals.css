@@ -150,6 +150,23 @@ html.lenis body {
   transform: translateY(1.75rem);
 }
 
+/* Entrada ao carregar (hero estático do celular): sobe e aparece, escalonada por animation-delay inline.
+   Com movimento reduzido ou desligado no site, a regra de duração curta mais abaixo já mostra tudo de uma vez. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.8s var(--ease-out-expo) both;
+}
+
 /* Transição entre páginas (View Transitions): a antiga some rápido, a nova sobe e aparece. O header fica parado. */
 @keyframes page-fade {
   from {

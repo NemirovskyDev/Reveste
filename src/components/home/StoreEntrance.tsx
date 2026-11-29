@@ -4,6 +4,7 @@ import { motion, useInView, useMotionValueEvent, useScroll, useTransform, type M
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Container } from "@/components/layout/Container";
 import { ButtonLink } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 import { assetUrl } from "@/lib/assets";
 import { useCompactScroll } from "@/lib/useCompactScroll";
 import { useLightDevice } from "@/lib/useLightDevice";
@@ -32,21 +33,23 @@ function StaticEntrance() {
   return (
     <section aria-labelledby="entrada-titulo" className="py-16 md:py-24">
       <Container>
-        <div className="relative overflow-hidden rounded-card border-2 border-ink">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={POSTER_END} alt="" width={1600} height={893} loading="lazy" decoding="async" className="block aspect-[16/9] w-full object-cover" />
-          <div className="absolute bottom-4 left-4 right-4 max-w-lg rounded-card border-2 border-ink bg-canvas/90 p-5 md:bottom-8 md:left-8 md:p-7">
-            <h2 id="entrada-titulo" className="font-display text-2xl font-extrabold leading-tight md:text-3xl">
-              Entre na Reveste.
-            </h2>
-            <p className="mt-2 text-ink-soft">Peças de C&amp;A, Renner, Riachuelo, Zara, Mango e Farm. Escolha 4 por mês e experimente em casa.</p>
-            <div className="mt-4">
-              <ButtonLink href="/catalogo" iconAfter="arrow-right">
-                Ver o catálogo
-              </ButtonLink>
+        <Reveal>
+          <div className="relative overflow-hidden rounded-card border-2 border-ink">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={POSTER_END} alt="" width={1600} height={893} loading="lazy" decoding="async" className="block aspect-[16/9] w-full object-cover" />
+            <div className="absolute bottom-4 left-4 right-4 max-w-lg rounded-card border-2 border-ink bg-canvas/90 p-5 md:bottom-8 md:left-8 md:p-7">
+              <h2 id="entrada-titulo" className="font-display text-2xl font-extrabold leading-tight md:text-3xl">
+                Entre na Reveste.
+              </h2>
+              <p className="mt-2 text-ink-soft">Peças de C&amp;A, Renner, Riachuelo, Zara, Mango e Farm. Escolha 4 por mês e experimente em casa.</p>
+              <div className="mt-4">
+                <ButtonLink href="/catalogo" iconAfter="arrow-right">
+                  Ver o catálogo
+                </ButtonLink>
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

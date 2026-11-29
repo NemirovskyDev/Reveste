@@ -47,11 +47,13 @@ function StaticHero() {
   return (
     <section aria-labelledby="titulo-hero" className="mx-auto grid w-full max-w-[82rem] items-center gap-10 px-5 py-12 md:px-8 lg:grid-cols-2 lg:py-20">
       <div>
-        <h1 id="titulo-hero" className="text-[clamp(2.5rem,6.4vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">
+        <h1 id="titulo-hero" className="rise-in text-[clamp(2.5rem,6.4vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">
           {HEADLINE}
         </h1>
-        <p className="mt-6 max-w-xl text-xl text-ink-soft">{LEAD}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <p className="rise-in mt-6 max-w-xl text-xl text-ink-soft" style={{ animationDelay: "120ms" }}>
+          {LEAD}
+        </p>
+        <div className="rise-in mt-8 flex flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
           <ButtonLink href="/assinatura" size="lg" iconAfter="arrow-right">
             Monte seus 4 looks
           </ButtonLink>
@@ -60,7 +62,11 @@ function StaticHero() {
           </ButtonLink>
         </div>
       </div>
-      <HeroRack progress={{ get: () => 0.15, on: () => () => {} }} items={RACK_ITEMS} className="aspect-square w-full max-w-xl justify-self-center" />
+      <HeroRack
+        progress={{ get: () => 0.15, on: () => () => {} }}
+        items={RACK_ITEMS}
+        className="rise-in aspect-square w-full max-w-xl justify-self-center"
+      />
     </section>
   );
 }
