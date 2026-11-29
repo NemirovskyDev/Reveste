@@ -8,8 +8,8 @@ import type { RackItem } from "@/components/three/types";
 import { getPiece } from "@/data/catalog";
 import { formatMoney } from "@/lib/format";
 import { PLAN_SIZE, planQuote } from "@/lib/pricing";
-import { useCompactScroll } from "@/lib/useCompactScroll";
 import { useMediaQuery } from "@/lib/useMediaQuery";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 const RACK_IDS = ["zara-blazer", "renner-vestido", "ca-camisa", "mango-trench", "riachuelo-calca", "farm-saia", "ca-jaqueta", "zara-slip"];
 
@@ -167,7 +167,7 @@ function ScrollHero() {
 const SHORT_VIEWPORT = "(max-height: 640px), (min-width: 1024px) and (max-height: 700px)";
 
 export function HeroSection() {
-  const compact = useCompactScroll();
+  const reduced = usePrefersReducedMotion();
   const short = useMediaQuery(SHORT_VIEWPORT);
-  return compact || short ? <StaticHero /> : <ScrollHero />;
+  return reduced || short ? <StaticHero /> : <ScrollHero />;
 }

@@ -6,9 +6,9 @@ import { Container } from "@/components/layout/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { assetUrl } from "@/lib/assets";
-import { useCompactScroll } from "@/lib/useCompactScroll";
 import { useLightDevice } from "@/lib/useLightDevice";
 import { useMediaQuery } from "@/lib/useMediaQuery";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 /** Duração do vídeo (s) enquanto ele não informa a própria; o arquivo entrada-loja.mp4 tem 10 s. */
 const FALLBACK_DURATION = 10;
@@ -177,8 +177,8 @@ function ScrubEntrance() {
  * dois casos para a troca depois da hidratação não mexer nos vizinhos da página.
  */
 export function StoreEntrance() {
-  const compact = useCompactScroll();
+  const reduced = usePrefersReducedMotion();
   // Aparelho fraco ou economia de dados: sem baixar 4,7 MB de vídeo nem ficar pulando quadros.
   const light = useLightDevice();
-  return <div>{compact || light ? <StaticEntrance /> : <ScrubEntrance />}</div>;
+  return <div>{reduced || light ? <StaticEntrance /> : <ScrubEntrance />}</div>;
 }
