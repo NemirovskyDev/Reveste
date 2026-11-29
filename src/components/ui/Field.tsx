@@ -47,12 +47,16 @@ type TextFieldProps = Shared & Omit<InputHTMLAttributes<HTMLInputElement>, "clas
 export function TextField({ label, hint, error, className, ref, ...input }: TextFieldProps) {
   const id = useId();
   const describedBy = [hint && !error ? `${id}-hint` : null, `${id}-error`].filter(Boolean).join(" ");
+  // E-mail no celular: sem maiúscula automática nem corretor, que estragam o endereço. O que vier em `input` prevalece.
+  const isEmail = input.type === "email" || input.inputMode === "email";
+  const emailKeyboard = isEmail ? ({ autoCapitalize: "none", autoCorrect: "off", spellCheck: false } as const) : null;
   return (
     <Wrapper id={id} label={label} hint={hint} error={error} className={className}>
       <input
         ref={ref}
         id={id}
         className={CONTROL}
+        {...emailKeyboard}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         {...input}

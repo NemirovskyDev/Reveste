@@ -73,6 +73,17 @@
     font-size: 1.0625rem;
     line-height: 1.6;
     text-rendering: optimizeLegibility;
+    /* Entalhe e barra de gestos (viewport-fit=cover): o conteúdo não fica embaixo deles. Vale 0 onde não há. */
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  /* Toque: o clarão cinza padrão do navegador dá lugar a uma cor da marca; sem "duplo toque para ampliar" em botões e links. */
+  a,
+  button,
+  summary,
+  label {
+    -webkit-tap-highlight-color: rgb(217 204 240 / 0.45);
+    touch-action: manipulation;
   }
 
   h1,

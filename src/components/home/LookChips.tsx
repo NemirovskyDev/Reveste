@@ -28,7 +28,7 @@ export function LookChips({ look }: { look: Look }) {
                 <PieceImage piece={piece} className="h-full w-full !rounded-none" />
               </span>
               <span className="grid text-left leading-tight">
-                <span className="text-xs font-bold">{pieceBrandName(piece)}</span>
+                <span className="text-[0.8125rem] font-bold">{pieceBrandName(piece)}</span>
                 <span className="text-sm">{piece.name}</span>
               </span>
             </Link>

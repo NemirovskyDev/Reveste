@@ -40,6 +40,8 @@ export const viewport: Viewport = {
   themeColor: "#fbf8fc",
   width: "device-width",
   initialScale: 1,
+  // Ocupa a tela toda em aparelhos com entalhe; o <body> devolve as bordas seguras com padding (globals.css).
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

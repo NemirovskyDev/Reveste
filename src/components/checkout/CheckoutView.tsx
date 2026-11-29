@@ -315,7 +315,7 @@ export function CheckoutView() {
           <TextField label="Bairro" required autoComplete="address-level3" error={ae.district?.message} {...address.register("district")} />
           <div className="grid gap-5 sm:grid-cols-[1fr_6rem]">
             <TextField label="Cidade" required autoComplete="address-level2" error={ae.city?.message} {...address.register("city")} />
-            <TextField label="UF" required maxLength={2} autoComplete="address-level1" error={ae.state?.message} {...address.register("state")} />
+            <TextField label="UF" required maxLength={2} autoCapitalize="characters" autoComplete="address-level1" error={ae.state?.message} {...address.register("state")} />
           </div>
           {shipping && (
             <p role="status" className="rounded-control border-2 border-ink bg-mint p-3 font-medium">

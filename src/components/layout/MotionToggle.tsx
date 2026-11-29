@@ -21,7 +21,7 @@ export function MotionToggle({ variant }: { variant: "bar" | "footer" }) {
         <button
           type="button"
           onClick={() => setUserMotionOff(!userOff)}
-          className="inline-flex min-h-6 items-center gap-1.5 rounded-full border border-ink/40 bg-canvas/80 px-2.5 text-xs font-bold hover:bg-canvas"
+          className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-ink/40 bg-canvas/80 px-3 text-[0.8125rem] font-bold hover:bg-canvas active:bg-canvas"
         >
           <span aria-hidden="true">{userOff ? "▶" : "❚❚"}</span>
           {userOff ? "Retomar animações" : "Pausar animações"}

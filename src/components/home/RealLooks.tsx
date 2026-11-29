@@ -10,7 +10,7 @@ import { assetUrl } from "@/lib/assets";
 import { cn } from "@/lib/cn";
 import { formatMoney } from "@/lib/format";
 import { PLAN_SIZE, planQuote } from "@/lib/pricing";
-import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import { useCompactScroll } from "@/lib/useCompactScroll";
 
 /** Mesmo plano de exemplo do hero e da seção de plano: os números vêm das regras de preço. */
 const REFERENCE_PLAN = planQuote(["zara-blazer", "zara-slip", "ca-camisa", "renner-vestido"].map(getPiece));
@@ -119,7 +119,7 @@ function ScrollLooks() {
                 <LookChips look={look} />
               </div>
             ))}
-            <p className="pb-1 text-xs text-ink-soft">{AI_NOTE}</p>
+            <p className="pb-1 text-[0.8125rem] text-ink-soft">{AI_NOTE}</p>
           </div>
           <PlanStrip />
         </div>
@@ -130,9 +130,9 @@ function ScrollLooks() {
 
 /** Pessoas vestindo as peças do catálogo; sem animação (preferência do sistema ou do site) os looks aparecem empilhados. */
 export function RealLooks() {
-  const reduced = usePrefersReducedMotion();
+  const compact = useCompactScroll();
   // Cada versão fica no seu contêiner: a troca depois da hidratação remonta um bloco só.
-  return reduced ? (
+  return compact ? (
     <div key="static">
       <StaticLooks />
     </div>

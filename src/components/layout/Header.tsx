@@ -56,7 +56,8 @@ export function Header() {
   return (
     <header
       style={{ viewTransitionName: "site-header" }}
-      className={cn("sticky top-0 z-40 bg-canvas transition-shadow duration-300", scrolled && "shadow-[0_1px_0_var(--color-line)]")}
+      // No celular o topo é -2.25rem (a altura da faixa de avisos): a faixa sai da tela ao rolar e só a barra fica fixa.
+      className={cn("sticky top-[-2.25rem] z-40 bg-canvas transition-shadow duration-300 lg:top-0", scrolled && "shadow-[0_1px_0_var(--color-line)]")}
     >
       {/* Faixa de avisos que corre; com movimento reduzido vira texto parado (ver .marquee no CSS). */}
       <div className="relative overflow-hidden bg-peach py-2 text-sm font-medium">
@@ -104,7 +105,7 @@ export function Header() {
           </Link>
           <Link
             href="/sacola"
-            className="relative inline-flex size-11 items-center justify-center rounded-full transition duration-300 ease-out-expo hover:bg-lavender/50 fx:scale-110"
+            className="relative inline-flex size-11 items-center justify-center rounded-full transition duration-300 ease-out-expo hover:bg-lavender/50 active:bg-lavender/50 fx:scale-110"
             aria-label={bagCount > 0 ? `Sacola, ${bagCount} ${bagCount === 1 ? "peça" : "peças"}` : "Sacola vazia"}
           >
             <Icon name="bag" size={24} />
@@ -112,7 +113,7 @@ export function Header() {
               <span
                 key={bagCount}
                 aria-hidden="true"
-                className="badge-pop absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full border-2 border-ink bg-blush px-1 text-[0.6875rem] font-bold leading-4"
+                className="badge-pop absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full border-2 border-ink bg-blush px-1 text-xs font-bold leading-4"
               >
                 {bagCount}
               </span>
@@ -121,7 +122,7 @@ export function Header() {
           <button
             ref={menuButton}
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full hover:bg-lavender/50 lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full hover:bg-lavender/50 active:bg-lavender/50 lg:hidden"
             aria-expanded={open}
             aria-controls="menu-mobile"
             aria-label={open ? "Fechar menu" : "Abrir menu"}

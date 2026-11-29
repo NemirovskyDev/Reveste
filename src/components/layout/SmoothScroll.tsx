@@ -3,8 +3,11 @@
 import { useEffect } from "react";
 import { useMotionOff } from "@/lib/motion";
 
-/** Espaço do header fixo (6,75rem + folga), para o destino não ficar escondido embaixo dele. */
-const SCROLL_OFFSET = 112;
+/** Espaço do header fixo, para o destino não ficar escondido embaixo dele: 6,75rem + folga no desktop; no celular a faixa de avisos sai da tela e sobram 4,5rem + folga. */
+const scrollOffset = () => (window.matchMedia("(min-width: 64rem)").matches ? 112 : 88);
+
+/** Celular e tablet: a rolagem nativa do toque já é suave e inercial; o Lenis só acrescentaria atraso e peso. */
+const TOUCH_QUERY = "(pointer: coarse)";
 
 /**
  * Rolagem suave (Lenis) ligada ao ScrollTrigger do GSAP: o Lenis avisa o ScrollTrigger a cada passo
@@ -16,7 +19,7 @@ const SCROLL_OFFSET = 112;
 export function SmoothScroll() {
   const motionOff = useMotionOff();
   useEffect(() => {
-    if (motionOff) return;
+    if (motionOff || window.matchMedia(TOUCH_QUERY).matches) return;
 
     let cancelled = false;
     let cleanup: (() => void) | undefined;
@@ -41,7 +44,7 @@ export function SmoothScroll() {
         const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
         if (!target) return;
         event.preventDefault();
-        lenis.scrollTo(target, { offset: -SCROLL_OFFSET, duration: 1.2 });
+        lenis.scrollTo(target, { offset: -scrollOffset(), duration: 1.2 });
         window.history.pushState(null, "", url.hash);
       };
       document.addEventListener("click", onClick, true);
