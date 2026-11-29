@@ -6,20 +6,18 @@ import { useMotionOff } from "@/lib/motion";
 /** Espaço do header fixo, para o destino não ficar escondido embaixo dele: 6,75rem + folga no desktop; no celular a faixa de avisos sai da tela e sobram 4,5rem + folga. */
 const scrollOffset = () => (window.matchMedia("(min-width: 64rem)").matches ? 112 : 88);
 
-/** Celular e tablet: a rolagem nativa do toque já é suave e inercial; o Lenis só acrescentaria atraso e peso. */
-const TOUCH_QUERY = "(pointer: coarse)";
-
 /**
  * Rolagem suave (Lenis) ligada ao ScrollTrigger do GSAP: o Lenis avisa o ScrollTrigger a cada passo
  * e o relógio do GSAP move o Lenis, para as animações presas à rolagem ficarem em sincronia.
- * Quem pediu movimento reduzido fica com a rolagem nativa.
+ * Quem pediu movimento reduzido fica com a rolagem nativa. No toque o Lenis não suaviza o gesto do dedo (a rolagem
+ * continua a nativa do aparelho); ele só mantém o ScrollTrigger em sincronia e desliza as âncoras.
  *
  * As bibliotecas entram por import dinâmico: não pesam no JavaScript inicial de nenhuma página.
  */
 export function SmoothScroll() {
   const motionOff = useMotionOff();
   useEffect(() => {
-    if (motionOff || window.matchMedia(TOUCH_QUERY).matches) return;
+    if (motionOff) return;
 
     let cancelled = false;
     let cleanup: (() => void) | undefined;
